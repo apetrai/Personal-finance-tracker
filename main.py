@@ -1,3 +1,6 @@
+import categories
+
+
 def main_menu():
     choice = -1
 
@@ -44,10 +47,41 @@ def Basic_calculation():
 def see_previous_calcs():
     return
 
-# Lets the user categorise their incomes and expenses and prints a summary
+# Lets the user categorise their incomes and expenses and prints a summary.
 #
 def Advanced_calculation():
-    
+    Expenses = []
+    Incomes = []
+    quit = False
+
+    while not quit:
+        print("Are you adding an income (i) or expense (e)? Type P to print and go back to the main menu.")
+        choice = input()
+        if choice == "i":
+            print("Income amount: ")
+            amount = input()
+            print("Category type: ")
+            category = input()
+            print("Description: ")
+            description = input()
+            income = categories.Income(amount, category, description)
+            Incomes.append(income)
+        elif choice == "e":
+            print("Expense amount: ")
+            amount = input()
+            print("Category type: ")
+            category = input()
+            print("Description: ")
+            description = input()
+            expense = categories.Expense(amount, category, description)
+            Expenses.append(expense)
+        elif choice == "P":
+            for x in Expenses:
+                x.printType()
+            for y in Incomes:
+                y.printType()
+            quit = True
+        else: print("Invalid input, try again!")
     return
 # End Advanced_calculation()
 
